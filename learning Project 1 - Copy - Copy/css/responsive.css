@@ -1,0 +1,676 @@
+/* ========== RESPONSIVE - UNDER 900PX (MOBILE TABS) ========== */
+@media (max-width: 900px) {
+  .tab-navigation {
+    display: block;
+    width: 100%;
+    max-width: 450px;
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    border-radius: 50px;
+    padding: 8px;
+    margin-bottom: 25px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  }
+
+  .tab-buttons {
+    display: flex;
+    gap: 8px;
+  }
+
+  .tab-btn {
+    flex: 1;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 50px;
+    background: transparent;
+    color: #49475b;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .tab-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+  }
+
+  .tab-btn:active {
+    transform: scale(0.96) translateY(2px);
+  }
+
+  .tab-btn.active {
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.9),
+      rgba(255, 255, 255, 0.7)
+    );
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    color: #152b4a;
+    transform: translateY(-2px);
+  }
+
+  #containerForMain {
+    flex-direction: column;
+    align-items: center;
+    max-width: 550px;
+  }
+
+  .clock,
+  .weather,
+  #containerForTodo {
+    display: none;
+    width: 100%;
+    max-width: 450px;
+  }
+
+  .clock.active,
+  .weather.active,
+  #containerForTodo.active {
+    display: flex;
+    animation: fadeInScale 0.4s ease;
+  }
+
+  @keyframes fadeInScale {
+    from {
+      opacity: 0;
+      transform: scale(0.95);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  /* Vertical Clock Layout */
+  .clock {
+    flex-direction: column;
+    height: auto;
+    padding: 40px 30px;
+    border-radius: 50px;
+    border-top-left-radius: 50px;
+    border-bottom-left-radius: 50px;
+  }
+
+  .numbers {
+    position: relative;
+    left: 0;
+    width: 320px;
+    height: 320px;
+    margin-bottom: 30px;
+  }
+
+  .numbers::before {
+    inset: 158px;
+  }
+
+  .numbers span {
+    font-size: 1.15em;
+  }
+
+  .numbers .circle {
+    inset: 48px;
+    width: 224px;
+    height: 224px;
+  }
+
+  .numbers .circle#min {
+    inset: 66px;
+    width: 188px;
+    height: 188px;
+  }
+
+  .numbers .circle#hrs {
+    inset: 86px;
+    width: 148px;
+    height: 148px;
+  }
+
+  /* Horizontal Digital Clock */
+  .digClock {
+    position: relative;
+    right: 0;
+    width: 320px;
+    height: 70px;
+    border-radius: 50px;
+  }
+
+  .container {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    width: 100%;
+    height: 100%;
+    padding: 0 20px;
+    gap: 0;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .container > div {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .som {
+    font-size: 1.8em;
+  }
+
+  .container pre {
+    font-size: 1.6em;
+    line-height: 1;
+    margin: 0 3px;
+  }
+
+  #AM\/PM {
+    font-size: 1.3em;
+    margin-left: 8px;
+  }
+
+  /* Weather Responsive */
+  .weather {
+    width: 100%;
+    max-width: 450px;
+    height: auto;
+    padding: 35px 25px;
+  }
+
+  .heroOfweather {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .heroElem {
+    width: 100%;
+    font-size: 24px;
+    justify-content: center;
+    text-align: center;
+    padding: 8px 0;
+  }
+
+  .Nomes,
+  .Mes {
+    width: 100%;
+    text-align: center;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .Mes {
+    font-size: 38px;
+  }
+
+  /* Todo Responsive */
+  #containerForTodo {
+    width: 100%;
+    max-width: 450px;
+  }
+
+  #to-do-list {
+    flex-direction: column;
+    padding: 25px 20px;
+  }
+
+  #addingtasks,
+  #tasklist {
+    width: 100%;
+    max-width: 100%;
+  }
+
+  #addingtasks form {
+    padding: 0;
+  }
+
+  #tasklist {
+    max-height: 300px;
+  }
+}
+
+/* ========== SMALL MOBILE (Under 450px) ========== */
+@media (max-width: 476px) {
+  #heroMain {
+    padding: 15px 10px;
+  }
+
+  .tab-navigation {
+    max-width: 100%;
+    padding: 6px;
+  }
+
+  .tab-btn {
+    padding: 12px 10px;
+    font-size: 14px;
+  }
+
+  .tab-btn span {
+    display: none;
+  }
+
+  .tab-btn i {
+    font-size: 18px;
+  }
+
+  .clock {
+    padding: 30px 20px;
+  }
+
+  .numbers {
+    width: 280px;
+    height: 280px;
+  }
+
+  .numbers::before {
+    inset: 138px;
+  }
+
+  .numbers span {
+    font-size: 1em;
+    inset: 12px;
+  }
+
+  .numbers .circle {
+    inset: 42px;
+    width: 196px;
+    height: 196px;
+  }
+
+  .numbers .circle#min {
+    inset: 58px;
+    width: 164px;
+    height: 164px;
+  }
+
+  .numbers .circle#hrs {
+    inset: 76px;
+    width: 128px;
+    height: 128px;
+  }
+
+  .digClock {
+    width: 280px;
+    height: 65px;
+  }
+
+  .som {
+    font-size: 1.6em;
+  }
+
+  .container pre {
+    font-size: 1.4em;
+  }
+
+  #AM\/PM {
+    font-size: 1.1em;
+  }
+
+  .weather {
+    padding: 30px 20px;
+  }
+
+  #form {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  #city,
+  #citybtn {
+    width: 100%;
+  }
+
+  #cityName {
+    font-size: 26px;
+    padding: 0 30px;
+  }
+
+  #containerForTodo {
+    padding: 8px;
+  }
+
+  #to-do-list {
+    padding: 20px 15px;
+  }
+
+  #tasks {
+    min-width: 150px;
+  }
+
+  #addtasks {
+    width: 80px;
+  }
+
+  .MainTask {
+    font-size: 18px;
+    padding: 12px 16px;
+    gap: 12px;
+  }
+
+  .checkbox {
+    width: 26px;
+    height: 26px;
+    min-width: 26px;
+  }
+
+  .checkbox:checked::after {
+    font-size: 16px;
+  }
+
+  .edit,
+  .delete {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+    font-size: 14px;
+  }
+
+  #taskprogresstext {
+    font-size: 38px;
+    padding: 12px 15px;
+  }
+
+  #progress-bar {
+    padding: 15px 20px;
+  }
+
+  .progressbarOuterFilling {
+    margin-top: 25px;
+  }
+
+  #tasklist::-webkit-scrollbar {
+    width: 8px;
+  }
+}
+
+/* ========== IPHONE 12 PRO AND SIMILAR (390px) ========== */
+@media (max-width: 440px) {
+  .numbers {
+    width: 260px;
+    height: 260px;
+  }
+
+  .numbers::before {
+    inset: 128px;
+  }
+
+  .numbers span {
+    font-size: 0.95em;
+  }
+
+  .numbers .circle {
+    inset: 40px;
+    width: 180px;
+    height: 180px;
+  }
+
+  .numbers .circle#min {
+    inset: 54px;
+    width: 152px;
+    height: 152px;
+  }
+
+  .numbers .circle#hrs {
+    inset: 70px;
+    width: 120px;
+    height: 120px;
+  }
+
+  .digClock {
+    width: 260px;
+    height: 60px;
+  }
+
+  #WindSpeedMes {
+    padding-right: 30px;
+  }
+  .som {
+    font-size: 1.5em;
+  }
+
+  .container pre {
+    font-size: 1.3em;
+  }
+
+  #AM\/PM {
+    font-size: 1em;
+  }
+
+  .Mes {
+    padding-right: 30px;
+    font-size: 25px;
+  }
+  .MainTask {
+    font-size: 17px;
+    padding: 11px 14px;
+  }
+
+  .checkbox {
+    width: 25px;
+    height: 25px;
+    min-width: 25px;
+  }
+
+  .edit,
+  .delete {
+    width: 34px;
+    height: 34px;
+    min-width: 34px;
+    font-size: 13px;
+  }
+
+  #taskprogresstext {
+    font-size: 34px;
+  }
+}
+
+/* ========== VERY SMALL SCREENS (Under 360px) ========== */
+@media (max-width: 390px) {
+  .clock {
+    padding: 25px 15px;
+  }
+  .Error {
+    width: 100%;
+    height: 72%;
+    top: 69%;
+    border-radius: 50px;
+  }
+
+
+  #form {
+    margin-bottom: 5%;
+    padding: 10px;
+  }
+
+  .Mes {
+    padding-right: 40px;
+    font-size: 25px;
+  }
+  #WindSpeedMes {
+    padding-right: 30px;
+  }
+  .numbers {
+    width: 240px;
+    height: 240px;
+  }
+  .numbers::before {
+    inset: 118px;
+  }
+  .numbers span {
+    font-size: 0.9em;
+    inset: 10px;
+  }
+  .numbers .circle {
+    inset: 38px;
+    width: 164px;
+    height: 164px;
+  }
+  .numbers .circle#min {
+    inset: 51px;
+    width: 138px;
+    height: 138px;
+  }
+  .numbers .circle#hrs {
+    inset: 66px;
+    width: 108px;
+    height: 108px;
+  }
+  .digClock {
+    width: 240px;
+    height: 55px;
+  }
+  .container {
+    padding: 0 15px;
+    gap: 0;
+  }
+  .som {
+    font-size: 1.4em;
+  }
+  .container pre {
+    font-size: 1.2em;
+    margin: 0 2px;
+  }
+
+  #AM\/PM {
+    font-size: 0.95em;
+    margin-left: 5px;
+  }
+
+  .weather {
+    padding: 25px 15px;
+  }
+
+  #cityName {
+    font-size: 24px;
+    padding: 0 25px;
+  }
+
+  #to-do-list {
+    padding: 18px 12px;
+  }
+
+  #addingtasks form {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  #tasks,
+  #addtasks {
+    width: 90%;
+
+    margin: 0px;
+  }
+  #addtasks{
+    width: 30%;
+    color: #49475b;
+    height: 50%;
+  }
+  .MainTask {
+    font-size: 16px;
+    padding: 10px 12px;
+    gap: 10px;
+  }
+
+  .checkbox {
+    width: 24px;
+    height: 24px;
+    min-width: 24px;
+  }
+
+  .edit,
+  .delete {
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    font-size: 12px;
+  }
+
+  #taskprogresstext {
+    font-size: 30px;
+    padding: 10px 12px;
+    margin: 0%;
+    margin-top: 8%;
+
+  }
+
+  #progress-bar {
+    padding: 12px 15px;
+  }
+  .progressbarOuterFilling{
+    margin-top: 20px;
+  }
+  #tasks {
+    margin-top: 20px;
+    height: 80%;
+  }
+  #addtasks {
+    height: 80%;
+  }
+  #toAddTasks {
+    height: 20%;
+    display: flex;
+    align-items: center;
+  }
+  #city{
+    width: 90%;
+  }
+  #citybtn{
+    width: 30%;
+    height: 30px;
+    color:#49475b;
+  }
+
+}
+
+/* ========== LANDSCAPE MODE FOR MOBILE ========== */
+@media (max-height: 600px) and (orientation: landscape) and (max-width: 900px) {
+  .clock {
+    padding: 25px 20px;
+  }
+
+  .numbers {
+    width: 240px;
+    height: 240px;
+    margin-bottom: 20px;
+  }
+
+  .numbers::before {
+    inset: 118px;
+  }
+
+  .numbers .circle {
+    inset: 38px;
+    width: 164px;
+    height: 164px;
+  }
+
+  .numbers .circle#min {
+    inset: 51px;
+    width: 138px;
+    height: 138px;
+  }
+
+  .numbers .circle#hrs {
+    inset: 66px;
+    width: 108px;
+    height: 108px;
+  }
+
+  .digClock {
+    width: 240px;
+    height: 50px;
+  }
+
+  .weather {
+    min-height: 350px;
+  }
+
+  #containerForTodo {
+    min-height: 350px;
+  }
+
+  #tasklist {
+    max-height: 200px;
+  }
+}

@@ -1,0 +1,416 @@
+/* ========== TODO STYLES ========== */
+#containerForTodo {
+  width: 1131px;
+  height: auto;
+  min-height: 450px;
+  background: #c9d5e0;
+  border-radius: 50px;
+  padding: 10px;
+  box-shadow: 45px 45px 45px -15px rgba(0, 0, 0, 0.15),
+    inset 15px 15px 10px rgba(255, 255, 255, 0.75),
+    -15px -15px 35px rgba(255, 255, 255, 0.55),
+    inset -2px -2px 15px rgba(0, 0, 0, 0.2);
+}
+
+#to-do-list {
+  width: 100%;
+  height: auto;
+  min-height: 430px;
+  padding: 35px;
+  border-radius: 35px;
+  display: flex;
+  justify-content: space-between;
+  background-color: transparent;
+  gap: 30px;
+}
+
+#addingtasks {
+  width: 535.5px;
+}
+
+#addingtasks form {
+  display: flex;
+  width: 100%;
+  gap: 10px;
+  padding: 0px 30px;
+  margin-bottom: 20px;
+}
+
+#tasks {
+  flex: 2;
+  height: 55px;
+  border-radius: 50px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.483);
+  backdrop-filter: blur(10px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  font-size: 17px;
+  text-shadow: 2px 2px 3px rgba(0, 0, 0, 0.2);
+  color: #49475b;
+  transition: all 0.25s ease;
+  padding: 0 20px;
+}
+
+#addtasks {
+  flex: 1;
+  width: 90px;
+  height: 55px;
+  flex-shrink: 0;
+  border-radius: 50px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.483);
+  backdrop-filter: blur(10px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  font-size: 17px;
+  text-shadow: 2px 2px 3px rgba(0, 0, 0, 0.2);
+  color: #617b63;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+#tasks:focus {
+  background-color: rgba(0, 59, 54, 0.18);
+  outline: none;
+}
+
+#tasks:focus:hover {
+  background-color: rgba(73, 71, 91, 0.12);
+}
+
+#tasks::placeholder {
+  color: #617b63;
+}
+
+#tasks:hover,
+#addtasks:hover {
+  transform: scale(1.05);
+  background: rgba(255, 255, 255, 0.6);
+  box-shadow: 0 6px 25px rgba(0, 0, 0, 0.3);
+}
+
+#tasks:active,
+#addtasks:active {
+  transform: scale(0.96) translateY(2px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+  background: rgba(255, 255, 255, 0.3);
+}
+
+#tasklist {
+  width: 535.5px;
+  max-height: 360px;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+/* ========== GLASSY SCROLLBAR ========== */
+#tasklist::-webkit-scrollbar {
+  width: 12px;
+}
+
+#tasklist::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+#tasklist::-webkit-scrollbar-thumb {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 105, 180, 0.7),
+    rgba(138, 43, 226, 0.7)
+  );
+  border-radius: 10px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(5px);
+  box-shadow: 0 4px 15px rgba(255, 105, 180, 0.5);
+  transition: all 0.3s ease;
+}
+
+#tasklist::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 105, 180, 0.9),
+    rgba(138, 43, 226, 0.9)
+  );
+  box-shadow: 0 6px 25px rgba(255, 105, 180, 0.7);
+}
+
+#tasklist::-webkit-scrollbar-thumb:active {
+  background: linear-gradient(
+    180deg,
+    rgba(255, 20, 147, 1),
+    rgba(138, 43, 226, 1)
+  );
+  box-shadow: 0 2px 10px rgba(255, 105, 180, 0.9);
+}
+
+.MainTask {
+  height: auto;
+  min-height: 60px;
+  font-size: 20px;
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 15px;
+  background: rgba(255, 255, 255, 0.483);
+  backdrop-filter: blur(10px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  text-shadow: 2px 2px 3px rgba(0, 0, 0, 0.2);
+  color: #49475b;
+  transition: all 0.25s ease;
+  border-radius: 50px;
+  padding: 15px 20px;
+  margin-bottom: 12px;
+}
+
+.MainTask:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 0 rgba(0, 0, 0, 0.15);
+  background: rgba(255, 255, 255, 0.6);
+}
+
+/* ========== CUSTOM CHECKBOX ========== */
+.checkbox {
+  appearance: none;
+  width: 28px;
+  height: 28px;
+  min-width: 28px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  border: 2px solid rgba(73, 71, 91, 0.4);
+  cursor: pointer;
+  position: relative;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+.checkbox:hover {
+  transform: scale(1.15);
+  border-color: #04fc43;
+  box-shadow: 0 0 15px rgba(4, 252, 67, 0.4);
+}
+
+.checkbox:active {
+  transform: scale(0.95);
+}
+
+.checkbox:checked {
+  background: linear-gradient(135deg, #04fc43, #00d636);
+  border-color: #04fc43;
+  box-shadow: 0 0 20px rgba(4, 252, 67, 0.6);
+}
+
+.checkbox:checked::after {
+  content: "✓";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: white;
+  font-size: 18px;
+  font-weight: bold;
+  animation: checkPop 0.3s ease;
+}
+
+@keyframes checkPop {
+  0% {
+    transform: translate(-50%, -50%) scale(0);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.3);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* ========== TASK TEXT ========== */
+.MainTask span {
+  flex: 1;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  white-space: normal;
+  text-align: left;
+  line-height: 1.5;
+  transition: all 0.3s ease;
+  min-width: 0;
+}
+
+/* ========== EDIT & DELETE BUTTONS ========== */
+.edit,
+.delete {
+  width: 38px;
+  height: 38px;
+  min-width: 38px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 15px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+}
+
+.edit {
+  background: linear-gradient(
+    135deg,
+    rgba(254, 232, 0, 0.7),
+    rgba(255, 193, 7, 0.7)
+  );
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(254, 232, 0, 0.4);
+}
+
+.edit:hover {
+  transform: scale(1.2) rotate(15deg);
+  box-shadow: 0 6px 25px rgba(254, 232, 0, 0.6);
+  background: linear-gradient(
+    135deg,
+    rgba(254, 232, 0, 0.9),
+    rgba(255, 193, 7, 0.9)
+  );
+}
+
+.edit:active {
+  transform: scale(0.9) rotate(0deg);
+}
+
+.delete {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 41, 114, 0.7),
+    rgba(233, 30, 99, 0.7)
+  );
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(255, 41, 114, 0.4);
+}
+
+.delete:hover {
+  transform: scale(1.2) rotate(-15deg);
+  box-shadow: 0 6px 25px rgba(255, 41, 114, 0.6);
+  background: linear-gradient(
+    135deg,
+    rgba(255, 41, 114, 0.9),
+    rgba(233, 30, 99, 0.9)
+  );
+}
+
+.delete:active {
+  transform: scale(0.9) rotate(0deg);
+}
+
+#Maintasks {
+  display: flex;
+  flex-direction: column;
+  list-style: none;
+  padding-right: 2%;
+  margin: 0;
+}
+
+/* ========== ANIMATIONS ========== */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes fadeOut {
+  from {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  to {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+}
+
+.slide-in {
+  animation: slideIn 0.4s ease forwards;
+}
+
+.fade-out {
+  animation: fadeOut 0.4s ease forwards;
+}
+
+/* ========== PROGRESS BAR ========== */
+#progress-bar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 20px 30px;
+  background-color: transparent;
+  text-align: center;
+}
+
+#taskprogresstext {
+  width: 100%;
+  max-width: 475px;
+  font-size: 50px;
+  text-align: center;
+  padding: 15px 20px;
+  background: rgba(255, 255, 255, 0.483);
+  backdrop-filter: blur(10px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  text-shadow: 2px 2px 3px rgba(0, 0, 0, 0.2);
+  color: #49475b;
+  transition: all 0.25s ease;
+  border-radius: 50px;
+  margin-bottom: 30px;
+}
+
+.progressbarOuterFilling {
+  position: relative;
+  width: 100%;
+  max-width: 475px;
+  height: 20px;
+  padding: 2px 5px;
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.483);
+  backdrop-filter: blur(10px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+
+.progressbarInnerFilling {
+  width: 0;
+  height: 100%;
+  border-radius: 50px;
+  transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  background: linear-gradient(90deg, #fee800, #04fc43, #00d4ff);
+  background-size: 200% 100%;
+  animation: gradientShift 3s ease infinite;
+  box-shadow: 0 0 20px rgba(4, 252, 67, 0.6);
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}

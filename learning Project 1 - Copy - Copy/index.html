@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div id="heroMain">
+      <!-- Tab Navigation (Mobile Only - Under 900px) -->
+      <div class="tab-navigation">
+        <div class="tab-buttons">
+          <button class="tab-btn active" data-tab="clock">
+            <i class="fa-solid fa-clock"></i>
+            <span>Clock</span>
+          </button>
+          <button class="tab-btn" data-tab="weather">
+            <i class="fa-solid fa-cloud-sun"></i>
+            <span>Weather</span>
+          </button>
+          <button class="tab-btn" data-tab="todo">
+            <i class="fa-solid fa-list-check"></i>
+            <span>To-Do</span>
+          </button>
+        </div>
+      </div>
+
+      <div id="containerForMain">
+        <!-- CLOCK SECTION -->
+        <div class="clock active">
+          <div class="numbers">
+            <div class="circle" id="sec" style="--clr: #04fc43"><i></i></div>
+            <div class="circle" id="min" style="--clr: #fee800"><i></i></div>
+            <div class="circle" id="hrs" style="--clr: #ff2972"><i></i></div>
+            <span style="--i: 0"><b>12</b></span>
+            <span style="--i: 1"><b>1</b></span>
+            <span style="--i: 2"><b>2</b></span>
+            <span style="--i: 3"><b>3</b></span>
+            <span style="--i: 4"><b>4</b></span>
+            <span style="--i: 5"><b>5</b></span>
+            <span style="--i: 6"><b>6</b></span>
+            <span style="--i: 7"><b>7</b></span>
+            <span style="--i: 8"><b>8</b></span>
+            <span style="--i: 9"><b>9</b></span>
+            <span style="--i: 10"><b>10</b></span>
+            <span style="--i: 11"><b>11</b></span>
+          </div>
+          <div class="digClock">
+            <div class="container">
+              <div id="hour" class="som" style="--clr: #ff2972"><i>00</i></div>
+              <div><pre>:</pre></div>
+              <div id="mins" class="som" style="--clr: #fee800"><i>00</i></div>
+              <div><pre>:</pre></div>
+              <div id="secs" class="som" style="--clr: #04fc43"><i>00</i></div>
+              <div id="AM/PM">AM</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- WEATHER SECTION -->
+        <div class="weather">
+          <div class="containerOfweather">
+            <form id="form">
+              <input
+                type="text"
+                id="city"
+                class="formElement"
+                placeholder="Enter your city name"
+              />
+              <button type="submit" id="citybtn" class="formElement">
+                Submit
+              </button>
+            </form>
+            <div id="cityName"><b>weather</b></div>
+            <div class="heroOfweather">
+              <span id="Humidity" class="heroElem Nomes">Humidity:</span>
+              <span id="HumidityMes" class="heroElem Mes"></span>
+              <span id="Temp" class="heroElem Nomes">Temperature:</span>
+              <span id="TempMes" class="heroElem Mes"></span>
+              <span id="WindSpeed" class="heroElem Nomes">Wind Speed:</span>
+              <span id="WindSpeedMes" class="heroElem Mes"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- TODO SECTION -->
+        <div id="containerForTodo">
+          <div id="to-do-list">
+            <section id="addingtasks">
+              <form id="toAddTasks">
+                <input
+                  id="tasks"
+                  class="todo-form-element"
+                  type="text"
+                  placeholder="Enter Your Task Here"
+                />
+                <button id="addtasks" class="todo-form-element" type="submit">
+                  ADD
+                </button>
+              </form>
+              <div id="progress-bar">
+                <div id="taskprogresstext">No tasks yet</div>
+                <div class="progressbarOuterFilling">
+                  <div class="progressbarInnerFilling"></div>
+                </div>
+              </div>
+            </section>
+            <div id="tasklist">
+              <ul id="Maintasks"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="script.js"></script>
+  </body>
+</html>
